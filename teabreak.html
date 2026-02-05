@@ -1,0 +1,194 @@
+```html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tea Break Time! ☕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .container {
+            text-align: center;
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+        
+        .tea-emoji {
+            font-size: 5em;
+            margin: 20px 0;
+            animation: steam 2s ease-in-out infinite;
+        }
+        
+        @keyframes steam {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        p {
+            font-size: 1.3em;
+            color: #555;
+            margin-bottom: 30px;
+        }
+        
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+            position: relative;
+            height: 60px;
+        }
+        
+        button {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        #yesBtn {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        #yesBtn:hover {
+            background: #45a049;
+            transform: scale(1.1);
+        }
+        
+        #noBtn {
+            background: #f44336;
+            color: white;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        #noBtn:hover {
+            background: #da190b;
+        }
+        
+        .celebration {
+            display: none;
+            font-size: 1.5em;
+            color: #4CAF50;
+            margin-top: 20px;
+            animation: bounce 0.5s ease;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .attempt-counter {
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #888;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Tea Break Time!</h1>
+        <div class="tea-emoji">☕</div>
+        <p>Would you like to take a tea break?</p>
+        
+        <div class="button-container">
+            <button id="yesBtn">Yes! 😊</button>
+            <button id="noBtn">No 😢</button>
+        </div>
+        
+        <div class="celebration" id="celebration">
+            🎉 Excellent choice! Enjoy your tea! 🎉
+        </div>
+        
+        <div class="attempt-counter" id="counter"></div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const celebration = document.getElementById('celebration');
+        const counter = document.getElementById('counter');
+        let attempts = 0;
+        
+        const funnyMessages = [
+            "Nice try! 😏",
+            "Nope! Tea is calling! ☕",
+            "You can't escape tea time! 🏃",
+            "Almost got me! 😅",
+            "Tea break is inevitable! 🎯",
+            "Why resist? Tea is life! 💚",
+            "Catch me if you can! 🦋",
+            "Tea > Everything! ☕✨"
+        ];
+        
+        noBtn.addEventListener('mouseenter', function() {
+            attempts++;
+            
+            const containerRect = document.querySelector('.button-container').getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+            
+            const maxX = window.innerWidth - btnRect.width - 100;
+            const maxY = window.innerHeight - btnRect.height - 100;
+            
+            const randomX = Math.random() * maxX + 50;
+            const randomY = Math.random() * maxY + 50;
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            
+            const messageIndex = Math.min(attempts - 1, funnyMessages.length - 1);
+            counter.textContent = funnyMessages[messageIndex] + ` (Attempt ${attempts})`;
+        });
+        
+        noBtn.addEventListener('click', function() {
+            alert("How did you click me?! 😱 Fine, enjoy your tea anyway! ☕");
+            celebration.style.display = 'block';
+            noBtn.style.display = 'none';
+        });
+        
+        yesBtn.addEventListener('click', function() {
+            celebration.style.display = 'block';
+            noBtn.style.display = 'none';
+            yesBtn.style.display = 'none';
+            counter.textContent = attempts > 0 ? 
+                `Smart choice after ${attempts} attempts! 😄` : 
+                'Wise decision! 🧠';
+        });
+    </script>
+</body>
+</html>
+
+```
